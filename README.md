@@ -19,6 +19,7 @@ todo: this ;)
 - ["mersenne rainbow" - noise generator module](./modules/noise)
 - ["free samples" - sample & hold module](./modules/sample_and_hold)
 - ["the module known only as sir" - distortion module](./modules/distortion)
+- ["tune table of contents" - quantiser module](./modules/quantiser)
 - [misc circuit fragments](./modules/fragments)
 
 ### power:
