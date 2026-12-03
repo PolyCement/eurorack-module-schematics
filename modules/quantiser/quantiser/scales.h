@@ -5,10 +5,10 @@
 #define CALC_SCALE_SIZE(scale) (sizeof(scale) / sizeof(scale[0]))
 
 // number of scales
-#define NUM_SCALES 17
+#define NUM_SCALES 20
 
 // max number of notes in a scale
-#define MAX_SCALE_SIZE 12
+#define MAX_SCALE_SIZE 15
 
 // number of characters available for displaying scale names (+1 for the end character i guess)
 #define SCALE_NAME_LENGTH 5
@@ -56,6 +56,16 @@ const uint16_t notes_harmonic_minor[7] PROGMEM = {
 const uint16_t notes_chromatic[12] PROGMEM = {
   NOTE_C, NOTE_D_FLAT, NOTE_D, NOTE_E_FLAT, NOTE_E, NOTE_F,
   NOTE_G_FLAT, NOTE_G, NOTE_A_FLAT, NOTE_A, NOTE_B_FLAT, NOTE_B
+};
+
+// lydian
+const uint16_t notes_lydian[7] PROGMEM = {
+  NOTE_C, NOTE_D, NOTE_E, NOTE_G_FLAT, NOTE_G, NOTE_A, NOTE_B
+};
+
+// dorian
+const uint16_t notes_dorian[7] PROGMEM = {
+  NOTE_C, NOTE_D, NOTE_E_FLAT, NOTE_F, NOTE_G, NOTE_A, NOTE_B_FLAT
 };
 
 // major blues
@@ -113,6 +123,11 @@ const uint16_t notes_tetratonic[4] PROGMEM = {
 // problem is with a 12-bit dac most "normal" tunings would be indistinguishable from each other i think...?
 // so....... maybe not worth.
 
+// 15 equal divisions of the octave
+const uint16_t notes_15edo[15] PROGMEM = {
+     0,  218,  437,  655,  874, 1092, 1310, 1529, 1747, 1966, 2184, 2402, 2621, 2839, 3058
+};
+
 // wendy carlos' harmonic scale
 const uint16_t notes_carlos_harmonic[12] PROGMEM = {
      0,  287,  557,  812, 1055, 1285, 1505, 1916, 2295, 2473, 2645, 2971
@@ -129,6 +144,8 @@ const uint16_t *const scales[NUM_SCALES] PROGMEM = {
   notes_minor,
   notes_harmonic_minor,
   notes_chromatic,
+  notes_lydian,
+  notes_dorian,
   notes_major_blues,
   notes_minor_blues,
   notes_major_pentatonic,
@@ -139,6 +156,7 @@ const uint16_t *const scales[NUM_SCALES] PROGMEM = {
   notes_ditonic,
   notes_tritonic,
   notes_tetratonic,
+  notes_15edo,
   notes_carlos_harmonic,
   notes_wolf
 };
@@ -150,6 +168,8 @@ const uint8_t scale_sizes[] PROGMEM = {
   CALC_SCALE_SIZE(notes_minor),
   CALC_SCALE_SIZE(notes_harmonic_minor),
   CALC_SCALE_SIZE(notes_chromatic),
+  CALC_SCALE_SIZE(notes_lydian),
+  CALC_SCALE_SIZE(notes_dorian),
   CALC_SCALE_SIZE(notes_major_blues),
   CALC_SCALE_SIZE(notes_minor_blues),
   CALC_SCALE_SIZE(notes_major_pentatonic),
@@ -160,12 +180,13 @@ const uint8_t scale_sizes[] PROGMEM = {
   CALC_SCALE_SIZE(notes_ditonic),
   CALC_SCALE_SIZE(notes_tritonic),
   CALC_SCALE_SIZE(notes_tetratonic),
+  CALC_SCALE_SIZE(notes_15edo),
   CALC_SCALE_SIZE(notes_carlos_harmonic),
   CALC_SCALE_SIZE(notes_wolf)
 };
 
 // whether or not each scale supports key shifting
-const bool scale_has_key[NUM_SCALES] = { 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0 };
+const bool scale_has_key[NUM_SCALES] = { 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0 };
 
 // scale names, squished down to fit 4 characters. hopefully theyre at least sort of comprehensible?
 const char scale_name_none[SCALE_NAME_LENGTH] PROGMEM = "NONE";
@@ -173,6 +194,8 @@ const char scale_name_major[SCALE_NAME_LENGTH] PROGMEM = "MAJR";
 const char scale_name_minor[SCALE_NAME_LENGTH] PROGMEM = "MINR";
 const char scale_name_harmonic_minor[SCALE_NAME_LENGTH] PROGMEM = "HMIN";
 const char scale_name_chromatic[SCALE_NAME_LENGTH] PROGMEM = "CHRM";
+const char scale_name_lydian[SCALE_NAME_LENGTH] PROGMEM = "LYDN";
+const char scale_name_dorian[SCALE_NAME_LENGTH] PROGMEM = "DORN";
 const char scale_name_major_blues[SCALE_NAME_LENGTH] PROGMEM = "MAJB";
 const char scale_name_minor_blues[SCALE_NAME_LENGTH] PROGMEM = "MINB";
 const char scale_name_major_pentatonic[SCALE_NAME_LENGTH] PROGMEM = "MAJ5";
@@ -183,6 +206,7 @@ const char scale_name_monotonic[SCALE_NAME_LENGTH] PROGMEM = "1TON";
 const char scale_name_ditonic[SCALE_NAME_LENGTH] PROGMEM = "2TON";
 const char scale_name_tritonic[SCALE_NAME_LENGTH] PROGMEM = "3TON";
 const char scale_name_tetratonic[SCALE_NAME_LENGTH] PROGMEM = "4TON";
+const char scale_name_15edo[SCALE_NAME_LENGTH] PROGMEM = "15ET";
 const char scale_name_carlos_harmonic[SCALE_NAME_LENGTH] PROGMEM = "WCHR";
 const char scale_name_wolf[SCALE_NAME_LENGTH] PROGMEM = "WOLF";
 
@@ -192,6 +216,8 @@ const char *const scale_names[NUM_SCALES] PROGMEM = {
   scale_name_minor,
   scale_name_harmonic_minor,
   scale_name_chromatic,
+  scale_name_lydian,
+  scale_name_dorian,
   scale_name_major_blues,
   scale_name_minor_blues,
   scale_name_major_pentatonic,
@@ -202,6 +228,7 @@ const char *const scale_names[NUM_SCALES] PROGMEM = {
   scale_name_ditonic,
   scale_name_tritonic,
   scale_name_tetratonic,
+  scale_name_15edo,
   scale_name_carlos_harmonic,
   scale_name_wolf
 };
